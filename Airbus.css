@@ -1,0 +1,640 @@
+/* ================== GOOGLE FONTS ================== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;600;700&display=swap');
+
+/* ================== RESET & TIPOGRAFIA ================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    background: linear-gradient(120deg, #e0f7fa, #f1f8e9);
+    color: #333;
+    perspective: 1000px; /* para efeitos 3D */
+    overflow-x: hidden;
+}
+
+/* ================== HEADER ================== */
+header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(90deg, #003366, #00bcd4);
+    color: white;
+    padding: 15px 25px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+}
+
+header .logo {
+    font-size: 28px;
+    font-weight: 700;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.3);
+    letter-spacing: 1px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #ffeb3b;
+    text-shadow: 0 0 8px #ffeb3b;
+}
+
+.auth-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.auth-buttons button {
+    padding: 10px 18px;
+    border-radius: 50px;
+    border: none;
+    font-weight: 600;
+    background: linear-gradient(135deg, #ff9800, #ffc107);
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 10px rgba(0,0,0,0.2);
+}
+
+.auth-buttons button:hover {
+    transform: translateY(-3px) rotateX(5deg);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+/* ================== PROGRESS BAR ================== */
+.progress-bar {
+    display: flex;
+    justify-content: space-around;
+    background: #ffffffdd;
+    padding: 12px 0;
+    border-radius: 12px;
+    margin: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    flex-wrap: wrap;
+}
+
+.step {
+    text-align: center;
+    flex: 1;
+    transition: transform 0.3s;
+}
+
+.step:hover {
+    transform: rotateY(10deg) scale(1.1);
+}
+
+.step .icon {
+    font-size: 2rem;
+    color: gray;
+}
+
+.step.active .icon {
+    color: #00bcd4;
+    text-shadow: 0 0 10px #00bcd4;
+}
+
+.step .title {
+    margin-top: 5px;
+    font-size: 0.9rem;
+}
+
+/* ================== FLIGHT SEARCH ================== */
+.flight-search {
+    text-align: center;
+    padding: 50px 20px;
+    background: linear-gradient(135deg, #2196f3, #00bcd4);
+    color: white;
+}
+
+.flight-search h2 {
+    margin-bottom: 25px;
+    font-size: 2rem;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+.flight-search form {
+    width: 100%;
+    max-width: 700px;
+    background: #ffffffdd;
+    padding: 25px;
+    border-radius: 15px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    transform-style: preserve-3d;
+}
+
+/* INPUTS E BOTÕES */
+.flight-search input,
+.flight-search select,
+.flight-search button {
+    padding: 12px;
+    border-radius: 50px;
+    border: 1px solid #ccc;
+    width: 100%;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.flight-search input:focus,
+.flight-search select:focus {
+    outline: none;
+    border-color: #ff9800;
+    box-shadow: 0 0 10px #ff9800;
+}
+
+.flight-search button {
+    background: linear-gradient(135deg, #ff9800, #ffc107);
+    color: white;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+}
+
+.flight-search button:hover {
+    transform: translateY(-3px) rotateX(5deg);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+}
+
+/* ================== FLIGHT RESULTS ================== */
+.flight-results {
+    padding: 50px 20px;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.flight-card {
+    background: linear-gradient(145deg, #ffffff, #e0f7fa);
+    border-radius: 20px;
+    padding: 25px;
+    text-align: center;
+    transition: transform 0.5s, box-shadow 0.5s;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    transform-style: preserve-3d;
+}
+
+.flight-card:hover {
+    transform: rotateY(10deg) rotateX(5deg) scale(1.05);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.flight-card .price {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #ff9800;
+}
+
+.badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 25px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: white;
+    margin: 4px 2px;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.badge.faster { background: #f44336; }
+.badge.cheaper { background: #4caf50; }
+.badge.comfortable { background: #2196f3; }
+
+.flight-card button {
+    margin-top: 12px;
+    padding: 12px 20px;
+    border-radius: 50px;
+    border: none;
+    background: linear-gradient(135deg, #ff9800, #ffc107);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.flight-card button:hover {
+    transform: translateY(-3px) rotateX(5deg);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+}
+
+/* ================== SEAT MAP ================== */
+.seat-map {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.seat-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 12px 0;
+    transition: transform 0.3s;
+}
+
+.seat {
+    width: 45px;
+    height: 45px;
+    margin: 5px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.seat.available { background: linear-gradient(135deg, #4caf50, #81c784); }
+.seat.occupied { background: linear-gradient(135deg, #f44336, #e57373); cursor: not-allowed; }
+.seat.selected { background: linear-gradient(135deg, #2196f3, #64b5f6); transform: scale(1.2); }
+
+.seat-row.premium .seat { border: 2px solid #ff9800; }
+
+/* ================== ANIMAÇÃO 3D PRINCIPAL ================== */
+.seat:hover,
+.flight-card:hover,
+.auth-buttons button:hover,
+.flight-search button:hover {
+    transform: rotateY(8deg) rotateX(5deg) scale(1.05);
+}
+
+/* ================== RESPONSIVIDADE ================== */
+@media (max-width: 992px) {
+    header { justify-content: center; }
+    nav ul { justify-content: center; }
+    .progress-bar { flex-direction: column; gap: 15px; }
+}
+
+@media (max-width: 576px) {
+    header { flex-direction: column; gap: 12px; }
+    .flight-search form { grid-template-columns: 1fr; }
+    .grid-container { grid-template-columns: 1fr; }
+    .seat-row { justify-content: center; }
+}
+
+/* ================== BENEFITS ================== */
+.benefits {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    padding: 50px 20px;
+    background: linear-gradient(135deg, #f1f8e9, #e0f7fa);
+}
+
+.benefit-card {
+    width: 280px;
+    background: linear-gradient(145deg, #ffffff, #e0f7fa);
+    border-radius: 20px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    transition: transform 0.5s, box-shadow 0.5s;
+    transform-style: preserve-3d;
+}
+
+.benefit-card:hover {
+    transform: rotateY(8deg) rotateX(5deg) scale(1.05);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.benefit-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.benefit-card ul {
+    list-style: none;
+    text-align: left;
+    padding-left: 0;
+}
+
+.benefit-card ul li {
+    padding: 6px 0;
+    position: relative;
+    font-weight: 500;
+}
+
+.benefit-card ul li::before {
+    content: '✔️';
+    margin-right: 8px;
+}
+
+/* Diferenciar cada classe */
+.benefit-card:nth-child(1) { /* Econômica */
+    background: linear-gradient(145deg, #b2dfdb, #80cbc4);
+}
+.benefit-card:nth-child(2) { /* Executiva */
+    background: linear-gradient(145deg, #ffcc80, #ffb74d);
+}
+.benefit-card:nth-child(3) { /* Primeira */
+    background: linear-gradient(145deg, #e1bee7, #ce93d8);
+}
+
+/* ================== RESERVATION SUMMARY ================== */
+.reservation-summary {
+    width: 100%;
+    max-width: 600px;
+    margin: 50px auto;
+    background: linear-gradient(145deg, #ffffff, #f0f4c3);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+    transition: transform 0.5s, box-shadow 0.5s;
+    transform-style: preserve-3d;
+}
+
+.reservation-summary:hover {
+    transform: rotateY(5deg) rotateX(3deg) scale(1.02);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+
+/* ================== PASSENGER DATA ================== */
+.passenger-data {
+    padding: 50px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #e0f7fa, #b2ebf2);
+    border-radius: 20px;
+    margin: 20px;
+}
+
+.passenger-data form {
+    background: #ffffffdd;
+    padding: 25px;
+    border-radius: 20px;
+    max-width: 500px;
+    margin: auto;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    transition: transform 0.5s, box-shadow 0.5s;
+    transform-style: preserve-3d;
+}
+
+.passenger-data form:hover {
+    transform: rotateY(5deg) rotateX(3deg) scale(1.02);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+
+/* ================== CONFIRMATION ================== */
+.confirmation {
+    padding: 50px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #c8e6c9, #a5d6a7);
+    border-radius: 20px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    margin: 20px;
+    transition: transform 0.5s, box-shadow 0.5s;
+}
+
+.confirmation .check-icon {
+    font-size: 3.5rem;
+    color: #4caf50;
+    margin-bottom: 20px;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+.confirmation:hover {
+    transform: rotateY(5deg) rotateX(3deg) scale(1.02);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+
+/* ================== TRUST SEALS ================== */
+.trust-seals {
+    padding: 50px 20px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    background: linear-gradient(135deg, #f1f8e9, #e0f7fa);
+}
+
+.seal-logo {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    min-width: 120px;
+    transition: transform 0.5s, box-shadow 0.5s;
+    transform-style: preserve-3d;
+}
+
+.seal-logo:hover {
+    transform: rotateY(8deg) rotateX(5deg) scale(1.05);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+
+/* ================== FOOTER ================== */
+footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 25px;
+    background: linear-gradient(135deg, #003366, #00bcd4);
+    color: white;
+    gap: 15px;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+}
+
+footer .links,
+footer .social-icons {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+footer a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+footer a:hover {
+    color: #ffeb3b;
+    text-shadow: 0 0 8px #ffeb3b;
+}
+
+/* ================== RESPONSIVIDADE ================== */
+@media (max-width: 992px) {
+    .benefits { justify-content: center; gap: 20px; }
+    footer { flex-direction: column; text-align: center; }
+}
+
+@media (max-width: 576px) {
+    .benefit-card { width: 100%; }
+    .seat-row { justify-content: center; flex-wrap: wrap; }
+    .reservation-summary, .passenger-data form, .confirmation { margin: 20px 10px; }
+}
+
+/* ================== PASSENGER DATA ================== */
+.passenger-data {
+    padding: 50px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #e0f7fa, #b2ebf2);
+    border-radius: 20px;
+    margin: 20px;
+}
+
+.passenger-data h2 {
+    font-size: 2rem;
+    margin-bottom: 25px;
+    color: #003366;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.2);
+}
+
+.passenger-data form {
+    background: #ffffffdd;
+    padding: 30px;
+    border-radius: 25px;
+    max-width: 500px;
+    margin: auto;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    transform-style: preserve-3d;
+    transition: transform 0.5s, box-shadow 0.5s;
+}
+
+.passenger-data form:hover {
+    transform: rotateY(5deg) rotateX(3deg) scale(1.02);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+
+.passenger-data input,
+.passenger-data select,
+.passenger-data button[type="submit"] {
+    padding: 14px 18px;
+    border-radius: 50px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.passenger-data input:focus,
+.passenger-data select:focus {
+    outline: none;
+    border-color: #00bcd4;
+    box-shadow: 0 0 12px #00bcd4;
+}
+
+.passenger-data button[type="submit"] {
+    background: linear-gradient(135deg, #ff9800, #ffc107);
+    color: white;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+}
+
+.passenger-data button[type="submit"]:hover {
+    transform: translateY(-3px) rotateX(5deg) scale(1.05);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+}
+
+/* ================== CONFIRMATION ================== */
+.confirmation {
+    padding: 50px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #c8e6c9, #a5d6a7);
+    border-radius: 25px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    margin: 20px;
+    transition: transform 0.5s, box-shadow 0.5s;
+}
+
+.confirmation:hover {
+    transform: rotateY(5deg) rotateX(3deg) scale(1.02);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+
+.confirmation button {
+    margin-top: 25px;
+    padding: 18px 30px;
+    font-size: 1.2rem;
+    border-radius: 50px;
+    border: none;
+    font-weight: 700;
+    color: white;
+    background: linear-gradient(135deg, #00bcd4, #2196f3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+.confirmation button:hover {
+    transform: translateY(-3px) rotateX(5deg) scale(1.05);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+}
+
+/* ================== TRUST SEALS ================== */
+.trust-seals {
+    padding: 50px 20px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    background: linear-gradient(135deg, #f1f8e9, #e0f7fa);
+}
+
+.seal-logo {
+    width: 120px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    overflow: hidden;
+    transition: transform 0.5s, box-shadow 0.5s;
+    transform-style: preserve-3d;
+}
+
+.seal-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.seal-logo:hover {
+    transform: rotateY(8deg) rotateX(5deg) scale(1.05);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+
+.faq{
+    cursor: pointer;
+}
+
+.rodape {
+    transition: transform 0.5s; /* Transição suave para transformações */
+    transform: perspective(1000px) rotateY(0deg) scale(1); /* Estado inicial */
+}
+
+.rodape:hover {
+    transform: perspective(1000px) rotateY(20deg) scale(1.1); /* Efeito ao passar o mouse */
+}
+

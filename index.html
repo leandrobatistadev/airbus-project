@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserva de Voos - Airbus</title>
+    <link rel="stylesheet" href="Airbus.css"> <!-- Link para o CSS -->
+    <script src="Airbus.js" defer></script>
+</head>
+<body>
+
+<header>
+    <div class="logo">Airbus</div>
+    <nav>
+        <ul>
+            <li><a href="#Início">Início</a></li>
+            <li><a href="#Reservas">Reservas</a></li>
+            <li><a href="#Serviços">Serviços</a></li>
+            <li><a href="#Ajuda">Ajuda</a></li>
+            <li><a href="#Contato">Contato</a></li>
+        </ul>
+    </nav>
+    <div class="auth-buttons">
+        <button>Entrar</button>
+        <button>Criar Conta</button>
+    </div>
+</header>
+
+<section id="Início" class="progress-bar">
+    <div class="step active">
+        <div class="icon">🔍</div>
+        <div class="title">Busca</div>
+    </div>
+    <div class="step">
+        <div class="icon">✈️</div>
+        <div class="title">Seleção de Voo</div>
+    </div>
+    <div class="step">
+        <div class="icon">🪑</div>
+        <div class="title">Assento</div>
+    </div>
+    <div class="step">
+        <div class="icon">👤</div>
+        <div class="title">Passageiro</div>
+    </div>
+    <div class="step">
+        <div class="icon">✅</div>
+        <div class="title">Confirmação</div>
+    </div>
+</section>
+
+<section id="Reservas" class="flight-search">
+    <h2>Encontre seu voo com rapidez e transparência</h2>
+    <form>
+        <input type="text" placeholder="Origem" required>
+        <input type="text" placeholder="Destino" required>
+        <input type="date" placeholder="Data de ida" required>
+        <input type="date" placeholder="Data de volta">
+        <input type="number" placeholder="Passageiros" required>
+        <select required>
+            <option value="">Classe</option>
+            <option value="economica">Econômica</option>
+            <option value="executiva">Executiva</option>
+            <option value="primeira">Primeira Classe</option>
+        </select>
+        <button type="submit">Buscar voos</button>
+    </form>
+</section>
+
+<section id="Serviços" class="flight-results">
+    <h2>Resultados de Voos</h2>
+    <div class="grid-container">
+        <div class="flight-card">
+            <h3>Voo 1</h3>
+            <p><strong>Saída:</strong> 10:00</p>
+            <p><strong>Chegada:</strong> 12:00</p>
+            <p><strong>Duração:</strong> 2h</p>
+            <p><strong>Aeronave:</strong> Boeing 737</p>
+            <p class="price">R$ 500,00</p>
+            <div class="badges">
+                <span class="badge faster">Mais rápido</span>
+            </div>
+            <button class="btn">Selecionar voo</button>
+        </div>
+        <div class="flight-card">
+            <h3>Voo 2</h3>
+            <p><strong>Saída:</strong> 14:00</p>
+            <p><strong>Chegada:</strong> 16:30</p>
+            <p><strong>Duração:</strong> 2h 30min</p>
+            <p><strong>Aeronave:</strong> Airbus A320</p>
+            <p class="price">R$ 350,00</p>
+            <div class="badges">
+                <span class="badge cheaper">Mais barato</span>
+            </div>
+            <button class="btn">Selecionar voo</button>
+        </div>
+        <div class="flight-card">
+            <h3>Voo 3</h3>
+            <p><strong>Saída:</strong> 18:00</p>
+            <p><strong>Chegada:</strong> 20:30</p>
+            <p><strong>Duração:</strong> 2h 30min</p>
+            <p><strong>Aeronave:</strong> Embraer 190</p>
+            <p class="price">R$ 600,00</p>
+            <div class="badges">
+                <span class="badge comfortable">Mais confortável</span>
+            </div>
+            <button class="btn">Selecionar voo</button>
+        </div>
+    </div>
+</section>
+
+<section class="seat-map">
+    <h2>Mapa de Assentos</h2>
+    <div class="seat-row premium">
+        <div class="seat available" onclick="selectSeat(this)"></div>
+        <div class="seat available" onclick="selectSeat(this)"></div>
+        <div class="seat available" onclick="selectSeat(this)"></div>
+        <div class="seat occupied"></div>
+        <div class="seat available" onclick="selectSeat(this)"></div>
+        <div class="seat available" onclick="selectSeat(this)"></div>
+    </div>
+    <div class="seat-row">
+        <div class="seat available" onclick="selectSeat(this)"></div>
+        <div class="seat occupied"></div>
+        <div class="seat available" onclick="selectSeat(this)"></div>
+        <div class="seat available" onclick="selectSeat(this)"></div>
+        <div class="seat occupied"></div>
+        <div class="seat available" onclick="selectSeat(this)"></div>
+    </div>
+    <div class="seat-row">
+        <div class="seat available" onclick="selectSeat(this)"></div>
+        <div class="seat available" onclick="selectSeat(this)"></div>
+        <div class="seat occupied"></div>
+        <div class="seat available" onclick="selectSeat(this)"></div>
+        <div class="seat available" onclick="selectSeat(this)"></div>
+        <div class="seat occupied"></div>
+    </div>
+    <div class="legend">
+        <div><span class="seat available"></span> Disponível</div>
+        <div><span class="seat occupied"></span> Ocupado</div>
+        <div><span class="seat selected"></span> Selecionado</div>
+    </div>
+</section>
+
+<section id="Ajuda" class="benefits">
+    <h2>Benefícios por Classe</h2>
+    <div class="benefit-card">
+        <h3>Econômica</h3>
+        <ul>
+            <li>Espaço padrão</li>
+            <li>Refeições leves</li>
+            <li>Entretenimento a bordo</li>
+        </ul>
+    </div>
+    <div class="benefit-card">
+        <h3>Executiva</h3>
+        <ul>
+            <li>Espaço extra</li>
+            <li>Refeições gourmet</li>
+            <li>Prioridade no embarque</li>
+        </ul>
+    </div>
+    <div class="benefit-card">
+        <h3>Primeira Classe</h3>
+        <ul>
+            <li>Espaço amplo</li>
+            <li>Refeições de alta gastronomia</li>
+            <li>Serviço exclusivo</li>
+        </ul>
+    </div>
+</section>
+
+<aside class="reservation-summary">
+    <h2>Resumo da Reserva</h2>
+    <p><strong>Voo escolhido:</strong> Origem/Destino, horários</p>
+    <p><strong>Classe selecionada:</strong> Econômica</p>
+    <p><strong>Assento escolhido:</strong> 12A</p>
+    <p><strong>Valor total:</strong> R$ 500,00</p>
+</aside>
+
+<section id="Contato" class="passenger-data">
+    <h2>Dados do Passageiro</h2>
+    <form>
+        <input type="text" placeholder="Nome completo" required>
+        <input type="text" placeholder="Documento (RG/Passaporte)" required>
+        <input type="tel" placeholder="Telefone" required>
+        <input type="email" placeholder="E-mail" required>
+        <label>
+            <input type="checkbox" required> Aceito os termos e condições
+        </label>
+        <button type="submit">Continuar</button>
+    </form>
+</section>
+
+<section class="confirmation">
+    <h2>Confirmação da Reserva</h2>
+    <div class="check-icon">✔️</div>
+    <p>Reserva confirmada com sucesso!</p>
+    <p>Código localizador: AB12345</p>
+    <button>Imprimir</button>
+</section>
+
+<section class="faq">
+    <h2>Perguntas Frequentes</h2>
+    <details>
+        <summary>Posso remarcar?</summary>
+        <p>Sim, você pode remarcar sua reserva conforme as políticas da companhia.</p>
+    </details>
+    <details>
+        <summary>Como escolher assento especial?</summary>
+        <p>Você pode escolher assentos especiais durante o processo de reserva.</p>
+    </details>
+    <!-- Adicione mais perguntas conforme necessário -->
+</section>
+
+<section class="trust-seals">
+    <h2>Selos de Confiança e Parceiros</h2>
+    <div class="seal-logo">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" alt="PayPal">
+    </div>
+    <div class="seal-logo">
+        <img src="https://companieslogo.com/img/orig/PAGS_BIG-c11c654a.png?t=1691811597" alt="PagSeguro">
+    </div>
+    <div class="seal-logo">
+        <img src="data:image/webp;base64,UklGRjoOAABXRUJQVlA4IC4OAACQQACdASozAY4APp1Cn0slo6KhpTCcILATiWJu/E6Oypw9hV5r13ny2v/E8USlL13+bZ7u3G8xv7S+qd+R3u385nqm/QvsnvzZ/pu0L+rfaz0rG5bf7tN/j/2G/H+u/sn4AXrTdgQAfz/caanfdb/X+4B+nH+/8if9WvLR+yf772AP5N/Zf/H/g/X6+jPQr9NfsfxF/Rp/Z02iKn/9QF8nIqf/07++QKZBiB8pgyXGLAadkE7bwhFWN1xLBg+DPML0luLEC38rRTeIWxr9jHq6GLr4AFZtETxkoelTwvN5T2KBfUI15g7BiQ5jy8EkDYa4SpErMqn4+5Za+MrEQDPXjEPd8bsCAeJ5m84eWainrPnM+VbqBSJRtjcnYEVupZbLaiDq6iV50Z4CUwKFR53o8X/xWPUMmfX8VThKZoXumfhaUehOckaOA5qNroiFHNJYgB92IjmJ36TMrDv48j/RiYbbYFH/TByAyXIIuBJ7jCBWvubUdi+oowsdQduWNPT5rJGJO6Jbr1qtJOPKkP8xCByFT2l3qtDSt+mfQprAoyoShZLLE+y/UtNAkSDrtzVJEy4Zu2jv6Wp8AxZY6HlkRt49wpXEXpmlJ5g5gv8pqCWbOWa4m5FqgcO3unhsO3q2xa4bUquWfo831Ow9RXdN5vvaXnkyqMFG1gSf4At5yl92vamBV0qgz5Qy6AAA/voCgACDgAASHe/+5fMeSEzRi4elSUlo1IGd9ufFsLREWahLG6ojCFVPLlWvkAnRWKA5Xps0H0qa1GFl5FOLXO1jPPI3ZQAXQV6ldvaSO5ME4rAn0KTbR5CJzMJlR3QFuNa1gcEQi/f9VDevZBeFc5WtDSiJNPL5b6Gs0iKpyMtBZCpckXHVnJQxQ3+ZHTU3WwcG9ScpsJePLJ7rTnCuEDXa4GyUKTbEAkfX/LrZ3BqDRNa5hHgxfQcg4EPMdPuFCFRLMnqn5DGSy4rgifRqmN5Qflh0qmTH3NbeRwQ0XMzDa3DqzXEd3kGgFrcXe3NSp47M2bMv7vmvB11HMOTVoBTMmLYEdxzLx5Mb08sQd1b6JvFTp2aetzGWrc2J7ybS9yWgD6kHMb/SpPkrazOe61MO5hLsBjyMWiKm0prfrNPbCw5iydMCwo7Cbm3LQ2RqEiDzY+uOStT7n1hEN/+Upe5QS9xI4SJWFrcoTAiFS1syvY4afzAjXyJ3JxjKKR78ZOXY3XRKt5EOzUEmA5Up3jREK5P2uKhqAa/LaGjwMsZ7mOf6RSB9UOxoUv75yhDSbs6fuWie0RE3icWeNZJ7GUHeP8b+Tt/9dIbn++Ge6d2vZhM/UZKy5UzoBNHYjoRflX9Os5GAdUSOIgmwO3WWAyP7ne+m+8Ey2vcgfunBqsED9uKrDq0Sdv6LJP31j2zphfccCYCRQES7U/jRCPP3t/rQAvPzkFEiuZ3Xmiy27ptmPdeJ6H6iCMk+fuZdyuWa5fp1scd8JYV6hynu6rM+5DU2pzN/uEG0x+224eCRYaaO7n8SaJCn0w28ZS923JFXwI/Y5u8FUIv7aLSF8fJKqgBtbjga4iOK/sK4R45B9ZAEKha/Qb+ViKYnz7U2x/RNTbzi4c6pIEjNCG2wCopEEtQqebM/v+4CEOhKmt2nrNhsFUODpWJXhl4sHov8WkohjVrk/d3Wv0ETKlKUXyZr7cgFfG4/t1mQUEgPbEo70TqjNeNJ2Ap7o6/1YAYtUxbKSO0Q0s/9QvAFCLRtec17cvr0qM3zvnywLwgO3cQnQw1h8RBBe3odwoe3qqWBJmtG12Y1JVCg3V+P+WgzReoMgyOi0itLBzH9Ia3uRx/zx6kAb5eaHoJV5QeB93G9EJarytpoGG6LkoAQkQwmOSdx+A3p9sSVdU/+soNMOc2+Vm+FBNcHxUArJVLYXgS9euwS7HECTa3IzOePi2GMQtd9s9q538lj/mu3as2JobFu0IZZ8wyVLBwmOyTN1vRByHjL+QT2enKtfaGJzQOQpeaWliTLjIGlo+dhjyDLTIyaALCUul0SWBBWfIdkxvX284G1NF2Ht4N9qRAmWP7IgwxJ02Lcz58qO1Ahh6m5kn2Bm/MLALxzC3AflSVrw8mpV5X+a4BrgRIbkLQuAkfyapgy4G0PEoyIwFMKkBM7vQWxxpoV2bsIX1ngENSapy4lm27cnkm+8rpJcZsBL/jEvBcnvUR38goJiSJCd+HY7kAIVx2xTVGzS3cL3oKa3zaQ8nv9JuVMuiBDono646E5HE4szb00Kwj3giMDXbPB62mvyCn0eWWy1SAESHy8978jHsCJ1hNaWJ6xjLWIRx6+gGZa942OBCSeeixLa/0LmB9PRr7cdnV52XjjyTXd7apwcmzFrRZfn/vV998AyC2oEKOskyGkXRfHx0yLq0Ybv2+zPcS/otQdUdhIbIkQtfldJyNFK5ECsfPbIxa/qZVvHa6fn9UExsHekUteSeVR85lDdDGEHmRGB6IDApZj5TQ1dpmw22Cy6zyfMGLqjgWVtbHdnd47C3bihHxShh1SQwCKfQ2NsK2pYVzUw8i1PouxQdYdE+iEpthCs6qfond8wEfmFherdYboK29Kej4xNhRtmKJxsVx7P/S41EKIDcS0LB1bVf9b+8g6mv5q5h/8z2P23xLQpzwvP1gYQu/UMwtbqQWXjjsh3J4ORLu00mcbBhf04hYHqTuc0APm1ZZqIoQtman/Xlolv/T9Ab2+XAsES9Xb/CQAE13xEJOsG+Kafa+Zruc6++Dok3ge8Qa7j4J2Lxo2pDrxJg132QYX33Ymly79yC/+YH2PSoA2DpJx+bdtudYtJHDnh8KATeIOrPmsDs4SmRN4aubo5MK5CPILZzaAiQtqubCmIZYNEw8SwapsCddMEp8DAJ5/c5ojkLc8XXZTw3IXE/Z/UManN4HE2RiHyA8gDgnraDHoeytB4H9IO6grHUboFhnnK1O5+HKlbP6xyfUVSuWensNdgdis/unJHGskQs+2dPvwt0QCSFoGqq0Flo+ScQcy4Z1ms/Lc5ENOsQ2iaI/aC8SY5StDObES42UQJH901D/clkbpg20I4E0/acrAHM8thDR2jsnsMj6yYPIVZOLM9PRSTr4x2xbNRgwiO5ZWc+5i9CnCjZErGp7NAb7+CSsquztOdSWAxiJXAwszvoXXG6oIsaS8mF9TnFONQAPG3DUhHPlG962JFSAaMQErRjJENUyLDrgXrRslx8yv0m9/txEgCud0AEuOyHr3mYIzFOh3PXb8QHbJEOUgTXopQ13q/vpAR1clw/MW1nEtOkAiPz80rh37enp3wv//he/XvBlcMgNa+Alv7zSMjhRMwtCEZMmpvXPDDysvsluk6L3HKs8MYBdphQCuJDCh1ufiz+i+J2sbvg3aCcBEy7h+Fpr7Xzw22ZWoo+I3XAQrbyHR/U5h97k/IFQKpoAn1a3aqDAZ3T+CbJg0x/TCwv0aYvdUx31ntnCg3gJHv+4iRmteoD9VKaqv5NlGcZawSQvn9xTcE5zMlpHNqdwLwA6y6AT6EYJaKADoe3bEbDihGaLFSEWFqvyiuX9eq73jSjhXIj7bruzux67ih989B+dG7mju/Ckx1Sby2j7f/mqc2WayqVmTwCI3+EFyJBz7Ta9tMSA2WDcOa1fHBmo/HIXKRdy7xZHy++9Tl1ON9ARnsX7/s+wE/9O/h/6Y+WxNZ5rY4tV35/UjARV/cLGcNgJo7CmXI1vECjzQqMmJB5CTENOIOZJUGvku5kdzVqoI/K6LKdmZ8BrtqIVI7AJT2qH4ghXHSFfMfAKqrJ1MerceIVrsZH2ZBgTgHweDXye9hSpKo5ySXuNCFTodxY3f7zrC8KBAB0CxJcILPA/G8KgvbSQS/NTfFm9q5ekG/BJgsaKWQh1ke6UgEwJCNBkK0yhVDW1Mo9x11l/wW6g0y1Zzy9+QqOzvq3XgfbBr9OfDtiZfh1S6E6EWj3ux+lK+OktHSN8BYFOe+JvKnftq7WlOt8Bz0hXjZYjjUVQKG3qhjeb60CemG+qVbw2xN1XWHufv6ZrVHCDGbo75t94bf1XPoQLm/aj4OcY2nFcx/u3KFOyLs5jdx9YaMm/J9eI33TytRFHbbT8pAdIrwLB3q4YOMFq0pMNHsJ8/MBBrUIXFd1azQ9WAot2WgcfvLTD7HQmXk5woB8dXR5RVPdTU3UdEsvjU8pbcX07dKlgoe7RtFt1qFl1WlIBbW3HSqeRPUlWFAWJg44av9qp6H13WrOPUZcOq32kgLGX5Q7ec8f/kAodjmgAe67v9oYPlAx3Nu9TRqJPrBcnhTnvxlI9YbQ2ntnjNwJhwVv8Y4jrcdFDIhoayEMPAsV4WYBhyJwLsIgMZat4HeAU+bIj4QZODi3UIJ0LB/V4oWvf9Naz+SoCtTOiTGiUB586FU76tdC0fbt7hOrpxx8kZ/t3skx6DpK0HAtE+uUf3v5+M13hst9mcV8Vxggeq5ke5E+DWWV3GwhmVWGxrU0aTtY6BLjhQpIlc31kWtBhum2vuCjI9Jxv034Cv6vS6IsE1eeJQLkQ5BKMLQsu2XAyt79e/v2T/VvR7dZtTy3xk3c/taEkSPljvvS2kGx7VBXD5u01v2pcOf/9W4WURUUQrUmwUeWjgiiIJ7qnIjCzHt/0BAA06NE9OpvmHlVHq+PYwVFzDWe5JmYaUxa1eskN2HX9YzJ3BLt9ZfnCAl28mczMz3SBLFAtV/hPgW2dAo2vK2bXU61mkTLnfb8NqI+SdgiIJHpmy5+lottHbDvGTB1qOKQAIjO9RweaYh2HvjzcLtQ0fcIFTGrdzMJ/4d6SXdchRfaOdCFRAAA1EAAALEAAAAAA=" alt="Visa">
+    </div>
+    <div class="seal-logo">
+        <img src="data:image/webp;base64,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" alt="Mastercard">
+    </div>
+    <div class="seal-logo">
+        <img src="data:image/webp;base64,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" alt="Mercado Pago">
+    </div>
+</section>
+
+
+<footer class="rodape">
+    <div class="links">
+        <a href="#">Política de privacidade</a>
+        <a href="#">Termos de uso</a>
+        <a href="#">Ajuda</a>
+    </div>
+    <div class="social-icons">
+        <a href="#">LinkedIn</a>
+        <a href="#">Twitter</a>
+        <a href="#">Instagram</a>
+    </div>
+    <p>© 2025 Airbus. Todos os direitos reservados.
+    </p>
+    <p> <strong> Leandro Batista desenvolvedor front end
+    </strong></p>
+    <p> Tecnologia Utilizadas: HTML, CSS, JAVA SCRIPT</p>
+</footer>
+
+
+</body>
+</html>
+ 
